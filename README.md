@@ -10,6 +10,7 @@ extract and show that embedded render, for every `.3mf` file including ones you
 download later.
 
 ![Finder showing 3mf thumbnails](docs/finder-thumbnails.png)
+![Finder showing 3mf thumbnails](docs/finder-thumbnails2.png)
 
 ## Install
 
@@ -28,12 +29,12 @@ Existing Finder icons may take a moment to refresh. To force it:
 
 ## How it works
 
-| Piece | Role |
-|---|---|
+| Piece                               | Role                                                                                                                                                                          |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/Shared/ThreeMFThumbnail.swift` | Opens the `.3mf` (a zip) and extracts the best embedded PNG. Self-contained zip reader using Apple's `Compression` framework — no dependencies, works inside the App Sandbox. |
-| `src/Thumbnail/` | `QLThumbnailProvider` — the Finder icon/thumbnail. |
-| `src/Preview/` | `QLPreviewProvider` — the spacebar Quick Look preview. |
-| `src/Host/` | Minimal host app that carries the extensions and declares the `.3mf` UTType. |
+| `src/Thumbnail/`                    | `QLThumbnailProvider` — the Finder icon/thumbnail.                                                                                                                            |
+| `src/Preview/`                      | `QLPreviewProvider` — the spacebar Quick Look preview.                                                                                                                        |
+| `src/Host/`                         | Minimal host app that carries the extensions and declares the `.3mf` UTType.                                                                                                  |
 
 Thumbnail source, first match wins:
 `Auxiliaries/.thumbnails/thumbnail_middle.png` → `thumbnail_3mf.png` →
@@ -43,7 +44,7 @@ Thumbnail source, first match wins:
 
 - **App Sandbox entitlement is mandatory.** `pkd` silently refuses to register
   Quick Look extensions without `com.apple.security.app-sandbox`
-  (`src/extension.entitlements`). This was the single hardest thing to discover.
+  (`src/extension.entitlements`).
 - **Reply context is in pixels.** `QLThumbnailReply(contextSize:)` gives a
   drawing context whose user space is `contextSize × request.scale`, so the
   thumbnail is drawn at the pixel size to fill it.
