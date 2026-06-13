@@ -36,6 +36,8 @@ swiftc -O -target "$TARGET" \
     "$SRC/Host/main.swift" \
     -o "$APP/Contents/MacOS/3mfPreview"
 cp "$SRC/Host/Info.plist" "$APP/Contents/Info.plist"
+mkdir -p "$APP/Contents/Resources"
+cp "$ROOT/assets/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
 # ---- Helper to build one app extension ------------------------------------
 build_appex() {
